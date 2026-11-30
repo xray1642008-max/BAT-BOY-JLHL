@@ -114,157 +114,126 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crimson-600 selection:text-white">
 
-                <!-- Right Brand Title (Logo Emblem + English Title + New Arabic Motto) -->
-                <div class="flex items-center justify-between lg:justify-start gap-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl bg-charcoal border border-crimson-600/60 flex items-center justify-center shadow-crimson-sm shrink-0 overflow-hidden p-1">
-                            <!-- Phoenix / Bat Rebirth Emblem SVG -->
-                            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="50" cy="50" r="44" stroke="#dc2626" stroke-width="2" stroke-opacity="0.5"/>
-                                <path d="M50 18 C44 28, 44 40, 50 52 C56 40, 56 28, 50 18 Z" fill="#dc2626"/>
-                                <path d="M46 34 C30 28, 16 20, 8 14 C14 30, 22 44, 38 52 C26 52, 18 48, 12 44 C20 58, 34 66, 48 68 Z" fill="#e5e7eb"/>
-                                <path d="M54 34 C70 28, 84 20, 92 14 C86 30, 78 44, 62 52 C74 52, 82 48, 88 44 C80 58, 66 66, 52 68 Z" fill="#dc2626"/>
-                                <path d="M50 52 L43 76 L50 86 L57 76 Z" fill="#ffffff"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h1 dir="ltr" class="text-sm sm:text-base font-mono font-black tracking-wider text-white uppercase leading-tight text-right">
-                                THE REBIRTH CHALLENGE
-                            </h1>
-                            <p class="text-[11px] sm:text-xs text-gray-300 font-semibold mt-0.5">
-                                "من لا يتحرك لا ينتبه للسلاسل المقيد بها"
-                            </p>
-                        </div>
-                    </div>
+    <!-- Compact Clean Sticky Header -->
+    <header class="sticky top-0 z-40 bg-void/95 backdrop-blur-md border-b border-graphite">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex flex-col gap-2">
 
-                    <!-- Mobile-only Settings & Counter -->
-                    <div class="flex lg:hidden items-center gap-2">
-                        <span id="sync-status-dot-mobile" class="w-2.5 h-2.5 rounded-full bg-gray-600" title="حالة المزامنة"></span>
-                        <span id="mobile-progress-badge" class="font-mono text-xs font-bold text-white bg-obsidian border border-graphite px-2.5 py-1.5 rounded-xl">0/90</span>
-                        <button type="button" onclick="toggleSettingsModal()" class="p-2 rounded-xl bg-obsidian border border-graphite text-gray-300 hover:text-white" title="الإعدادات والمزامنة">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
-                        </button>
-                    </div>
-                </div>
+            <!-- Top Bar: Brand + Center Emblem + Chapters & Streak -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
 
-                <!-- Center Logo: Hand-drawn Thin Thorny Outline Sigil "BAT BOY JLHL" -->
-                <div class="flex justify-center items-center py-0.5">
-                    <div class="relative flex items-center justify-center px-3 py-0.5 select-none" title="BAT BOY JLHL">
-                        <svg viewBox="0 0 420 135" class="w-60 sm:w-72 md:w-80 h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Left Horned Wing -->
-                            <path d="M126 36 C100 32, 74 20, 48 6 L54 14 L44 13 L56 23 L48 24 L65 34 L58 37 L78 46 L70 50 L92 56 L84 61 L106 65 L98 70 L118 73 L112 78 L128 80"
-                                  stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M62 21 L76 31 L69 34 L88 43 L81 47 L103 54"
-                                  stroke="#dc2626" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
-
-                            <!-- Right Horned Wing -->
-                            <path d="M294 36 C320 32, 346 20, 372 6 L366 14 L376 13 L364 23 L372 24 L355 34 L362 37 L342 46 L350 50 L328 56 L336 61 L314 65 L322 70 L302 73 L308 78 L292 80"
-                                  stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M358 21 L344 31 L351 34 L332 43 L339 47 L317 54"
-                                  stroke="#dc2626" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
-
-                            <!-- Bottom Curved Fangs -->
-                            <path d="M134 84 C124 102, 110 116, 90 128 L102 121 L98 128 L115 116 L112 122 L128 106 L126 112 L140 94"
-                                  stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M286 84 C296 102, 310 116, 330 128 L318 121 L322 128 L305 116 L308 122 L292 106 L294 112 L280 94"
-                                  stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-
-                            <!-- Hollow Spiky Double-Line Lettering: BAT BOY -->
-                            <path d="M134 28 L137 22 L139 29 L146 25 L143 32 L149 35 L143 39 L149 44 L142 48 L136 51 L133 46 L134 38 L131 33 Z M138 31 L138 36 L142 34 Z M138 41 L138 46 L143 43 Z"
-                                  stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-                            <path d="M159 23 L162 18 L165 24 L170 36 L174 48 L169 49 L167 43 L157 43 L154 49 L150 47 L155 35 Z M162 29 L159 38 L165 38 Z"
-                                  stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-                            <path d="M174 25 L183 22 L192 25 L189 29 L185 28 L186 49 L182 52 L179 49 L180 28 L175 29 Z"
-                                  stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-                            <path d="M214 25 L218 21 L224 24 L222 31 L227 35 L221 40 L225 46 L218 50 L213 47 L215 37 Z M218 28 L218 33 L221 31 Z M218 39 L218 45 L221 42 Z"
-                                  stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-                            <path d="M239 22 L246 26 L248 36 L245 47 L238 50 L232 45 L231 34 L234 25 Z M239 28 L236 35 L239 44 L243 36 Z"
-                                  stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-                            <path d="M252 24 L256 23 L261 33 L267 22 L271 25 L264 38 L264 50 L260 52 L258 49 L259 38 Z"
-                                  stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-
-                            <!-- Center Crimson Thorny Spine Divider -->
-                            <path d="M148 56 L168 54 L188 57 L210 53 L232 57 L252 54 L272 56"
-                                  stroke="#dc2626" stroke-width="1.25" stroke-linecap="round"/>
-                            <path d="M198 53 L204 49 L210 56 L216 49 L222 53"
-                                  stroke="#dc2626" stroke-width="1.2" stroke-linejoin="round"/>
-
-                            <!-- Hollow Spiky Double-Line Lettering: JLHL -->
-                            <path d="M150 64 L161 62 L160 83 L155 92 L146 90 L144 83 L149 82 L151 86 L155 85 L155 68 L149 68 Z"
-                                  stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
-                            <path d="M172 62 L176 60 L177 83 L188 83 L190 88 L172 89 L170 84 Z"
-                                  stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
-                            <path d="M200 61 L204 59 L205 71 L215 71 L216 59 L220 61 L220 89 L216 91 L215 76 L205 76 L204 91 L200 89 Z"
-                                  stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
-                            <path d="M232 62 L236 60 L237 83 L249 83 L251 88 L232 89 L230 84 Z"
-                                  stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
-
-                            <!-- Crimson Spiky Under-Fangs -->
-                            <path d="M164 93 L186 88 L210 96 L234 88 L256 93"
-                                  stroke="#dc2626" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Right Brand Title -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-charcoal border border-crimson-600/60 flex items-center justify-center shadow-crimson-sm shrink-0 p-1">
+                        <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="44" stroke="#dc2626" stroke-width="2" stroke-opacity="0.5"/>
+                            <path d="M50 18 C44 28, 44 40, 50 52 C56 40, 56 28, 50 18 Z" fill="#dc2626"/>
+                            <path d="M46 34 C30 28, 16 20, 8 14 C14 30, 22 44, 38 52 C26 52, 18 48, 12 44 C20 58, 34 66, 48 68 Z" fill="#e5e7eb"/>
+                            <path d="M54 34 C70 28, 84 20, 92 14 C86 30, 78 44, 62 52 C74 52, 82 48, 88 44 C80 58, 66 66, 52 68 Z" fill="#dc2626"/>
+                            <path d="M50 52 L43 76 L50 86 L57 76 Z" fill="#ffffff"/>
                         </svg>
                     </div>
+                    <div>
+                        <h1 dir="ltr" class="text-xs sm:text-sm font-mono font-black tracking-wider text-white uppercase leading-tight text-right">
+                            THE REBIRTH CHALLENGE
+                        </h1>
+                        <p class="text-[10px] sm:text-[11px] text-gray-300 font-semibold">
+                            "من لا يتحرك لا ينتبه للسلاسل المقيد بها"
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Left: 3 Chapters Switcher + Desktop Global Progress & Sync -->
-                <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2">
-                    <div class="inline-flex bg-obsidian p-1 rounded-xl border border-graphite">
-                        <button type="button" onclick="selectChapter(1)" id="ch-btn-1" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-transparent">
-                            فصل 1 <span class="font-mono text-[10px] opacity-80">(01-30)</span>
+                <!-- Center Compact Thorny Sigil: BAT BOY JLHL -->
+                <div class="hidden md:flex items-center justify-center select-none" title="BAT BOY JLHL">
+                    <svg viewBox="0 0 420 110" class="w-48 xl:w-56 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M126 30 C100 26, 74 16, 48 4 L54 11 L44 10 L56 19 L48 20 L65 28 L58 31 L78 39 L70 42 L92 48 L84 52 L106 55 L98 60 L118 62 L112 66 L128 68" stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M62 17 L76 26 L69 29 L88 37 L81 40 L103 46" stroke="#dc2626" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M294 30 C320 26, 346 16, 372 4 L366 11 L376 10 L364 19 L372 20 L355 28 L362 31 L342 39 L350 42 L328 48 L336 52 L314 55 L322 60 L302 62 L308 66 L292 68" stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M358 17 L344 26 L351 29 L332 37 L339 40 L317 46" stroke="#dc2626" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M134 72 C124 88, 110 100, 90 108 L102 102 L98 108 L115 98 L112 103 L128 90 L126 95 L140 80" stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M286 72 C296 88, 310 100, 330 108 L318 102 L322 108 L305 98 L308 103 L292 90 L294 95 L280 80" stroke="#f3f4f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M134 24 L137 18 L139 25 L146 21 L143 28 L149 31 L143 35 L149 40 L142 44 L136 47 L133 42 L134 34 L131 29 Z M138 27 L138 32 L142 30 Z M138 37 L138 42 L143 39 Z" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="M159 19 L162 14 L165 20 L170 32 L174 44 L169 45 L167 39 L157 39 L154 45 L150 43 L155 31 Z M162 25 L159 34 L165 34 Z" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="M174 21 L183 18 L192 21 L189 25 L185 24 L186 45 L182 48 L179 45 L180 24 L175 25 Z" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="M214 21 L218 17 L224 20 L222 27 L227 31 L221 36 L225 42 L218 46 L213 43 L215 33 Z M218 24 L218 29 L221 27 Z M218 35 L218 41 L221 38 Z" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="M239 18 L246 22 L248 32 L245 43 L238 46 L232 41 L231 30 L234 21 Z M239 24 L236 31 L239 40 L243 32 Z" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="M252 20 L256 19 L261 29 L267 18 L271 21 L264 34 L264 46 L260 48 L258 45 L259 34 Z" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="M148 50 L168 48 L188 51 L210 47 L232 51 L252 48 L272 50" stroke="#dc2626" stroke-width="1.25" stroke-linecap="round"/>
+                        <path d="M150 56 L161 54 L160 74 L155 82 L146 80 L144 74 L149 73 L151 77 L155 76 L155 60 L149 60 Z" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M172 54 L176 52 L177 74 L188 74 L190 79 L172 80 L170 75 Z" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M200 53 L204 51 L205 63 L215 63 L216 51 L220 53 L220 80 L216 82 L215 68 L205 68 L204 82 L200 80 Z" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M232 54 L236 52 L237 74 L249 74 L251 79 L232 80 L230 75 Z" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M164 84 L186 80 L210 87 L234 80 L256 84" stroke="#dc2626" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Left Controls: Chapters + Streak + Progress + Sync -->
+                <div class="flex items-center gap-1.5 sm:gap-2 mr-auto lg:mr-0">
+                    <!-- 3 Chapters Switcher -->
+                    <div class="inline-flex bg-obsidian p-0.5 rounded-xl border border-graphite">
+                        <button type="button" onclick="selectChapter(1)" id="ch-btn-1" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all border border-transparent">
+                            فصل 1
                         </button>
-                        <button type="button" onclick="selectChapter(2)" id="ch-btn-2" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-transparent">
-                            فصل 2 <span class="font-mono text-[10px] opacity-80">(31-60)</span>
+                        <button type="button" onclick="selectChapter(2)" id="ch-btn-2" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all border border-transparent">
+                            فصل 2
                         </button>
-                        <button type="button" onclick="selectChapter(3)" id="ch-btn-3" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-transparent">
-                            فصل 3 <span class="font-mono text-[10px] opacity-80">(61-90)</span>
+                        <button type="button" onclick="selectChapter(3)" id="ch-btn-3" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all border border-transparent">
+                            فصل 3
                         </button>
                     </div>
 
-                    <!-- Desktop Global Progress & Settings -->
-                    <div class="hidden lg:flex items-center gap-2">
-                        <button type="button" onclick="toggleSettingsModal()" id="sync-status-btn" class="px-2.5 py-1.5 rounded-xl bg-obsidian border border-graphite text-[11px] font-bold text-gray-300 hover:text-white hover:border-crimson-600 transition-colors flex items-center gap-1.5" title="إعدادات المزامنة والتطبيق">
-                            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-gray-600"></span>
-                            <span id="sync-status-text">محلي</span>
-                        </button>
-                        <div class="bg-obsidian border border-graphite px-3 py-1.5 rounded-xl flex items-center gap-2">
-                            <span id="global-progress-badge" class="font-mono text-xs font-bold text-white">0/90</span>
-                            <div class="w-12 h-1.5 bg-charcoal rounded-full overflow-hidden">
-                                <div id="global-progress-bar" class="h-full bg-crimson-600 transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                        </div>
-                        <button type="button" onclick="toggleSettingsModal()" class="p-2.5 rounded-xl bg-obsidian border border-graphite text-gray-300 hover:text-white hover:border-crimson-600 transition-colors" title="الإعدادات والمزامنة وإعادة الضبط">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
-                        </button>
+                    <!-- Streak Badge -->
+                    <div class="bg-obsidian border border-crimson-600/40 px-2 py-1 rounded-xl flex items-center gap-1" title="سلسلة الالتزام الحالية / أطول سلسلة">
+                        <span class="text-[11px]">🔥</span>
+                        <span id="header-streak-badge" class="font-mono text-[11px] font-black text-white">0d</span>
                     </div>
+
+                    <!-- Sync Button -->
+                    <button type="button" onclick="toggleSettingsModal()" id="sync-status-btn" class="px-2 py-1 rounded-xl bg-obsidian border border-graphite text-[11px] font-bold text-gray-300 hover:text-white hover:border-crimson-600 transition-colors flex items-center gap-1.5" title="إعدادات المزامنة والتطبيق">
+                        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-gray-600"></span>
+                        <span id="sync-status-text" class="hidden sm:inline">محلي</span>
+                    </button>
+
+                    <!-- Global Progress Counter -->
+                    <div class="bg-obsidian border border-graphite px-2.5 py-1 rounded-xl flex items-center gap-1.5">
+                        <span id="global-progress-badge" class="font-mono text-[11px] font-bold text-white">0/90</span>
+                        <div class="hidden sm:block w-8 h-1.5 bg-charcoal rounded-full overflow-hidden">
+                            <div id="global-progress-bar" class="h-full bg-crimson-600 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Button -->
+                    <button type="button" onclick="toggleSettingsModal()" class="p-1.5 rounded-xl bg-obsidian border border-graphite text-gray-300 hover:text-white hover:border-crimson-600 transition-colors" title="الإعدادات والمزامنة وإعادة الضبط">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+                    </button>
                 </div>
             </div>
 
             <!-- Bottom Row: 3 Main Views + Open Notebook Spread Mode + Reset Button -->
-            <div class="flex flex-wrap items-center justify-center gap-2 pt-1 border-t border-graphite/60">
-                <nav class="flex items-center gap-1.5 bg-obsidian p-1 rounded-2xl border border-graphite overflow-x-auto max-w-full">
-                    <button type="button" onclick="switchView('daily')" id="nav-daily" class="tab-active flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-transparent transition-all whitespace-nowrap">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1.5 border-t border-graphite/60">
+                <nav class="flex items-center gap-1 bg-obsidian p-1 rounded-xl border border-graphite overflow-x-auto max-w-full">
+                    <button type="button" onclick="switchView('daily')" id="nav-daily" class="tab-active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent transition-all whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
                         <span>Daily Moment | اللحظة اليومية</span>
                     </button>
-                    <button type="button" onclick="switchView('charts')" id="nav-charts" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-400 hover:text-white border border-transparent transition-all whitespace-nowrap">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                    <button type="button" onclick="switchView('charts')" id="nav-charts" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white border border-transparent transition-all whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
                         <span>Charts | المتتبع والنوم</span>
                     </button>
-                    <button type="button" onclick="switchView('goals')" id="nav-goals" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-400 hover:text-white border border-transparent transition-all whitespace-nowrap">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                    <button type="button" onclick="switchView('goals')" id="nav-goals" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white border border-transparent transition-all whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
                         <span>Goals & Library | الأهداف والكتب</span>
                     </button>
                 </nav>
 
                 <!-- Full Open Notebook Spread Mode Button -->
-                <button type="button" onclick="switchView('spread')" id="nav-spread" class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal hover:border-crimson-600 border border-graphite text-xs font-bold text-gray-200 transition-all whitespace-nowrap" title="عرض صفحتي الدفتر معاً">
-                    <svg class="w-4 h-4 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                <button type="button" onclick="switchView('spread')" id="nav-spread" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-charcoal hover:border-crimson-600 border border-graphite text-xs font-bold text-gray-200 transition-all whitespace-nowrap" title="عرض صفحتي الدفتر معاً">
+                    <svg class="w-3.5 h-3.5 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
                     <span>عرض الدفتر الكامل</span>
                 </button>
 
                 <!-- Quick Reset Challenge Button -->
-                <button type="button" onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian hover:bg-crimson-900/30 border border-graphite hover:border-crimson-600 text-xs font-bold text-gray-300 hover:text-crimson-500 transition-all whitespace-nowrap" title="تصفير التحدي والبدء من اليوم 1">
-                    <svg class="w-4 h-4 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+                <button type="button" onclick="openResetModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-obsidian hover:bg-crimson-900/30 border border-graphite hover:border-crimson-600 text-xs font-bold text-gray-300 hover:text-crimson-500 transition-all whitespace-nowrap" title="تصفير التحدي والبدء من اليوم 1">
+                    <svg class="w-3.5 h-3.5 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
                     <span>Reset Challenge</span>
                 </button>
             </div>
@@ -273,23 +242,42 @@
     </header>
 
     <!-- Main Content Container -->
-    <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
 
-        <!-- Story Chapter Banner -->
-        <section class="bg-obsidian border border-graphite rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+        <!-- Never Miss Twice Alert Banner (Shown when a 404 streak risk is detected) -->
+        <div id="never-miss-twice-alert" class="hidden bg-crimson-900/25 border border-crimson-600 rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="font-mono text-xs font-black bg-crimson-600 text-white px-2.5 py-1 rounded-lg shrink-0">RULE: NEVER MISS TWICE</span>
+                <p id="never-miss-twice-msg" class="text-xs sm:text-sm font-bold text-gray-100">
+                    تنبيه: تم تسجيل يوم 404. مسموح بالوقوع يوماً واحداً، ممنوع يومين متتاليين — عُد للانضباط فوراً!
+                </p>
+            </div>
+            <span class="font-mono text-[11px] text-crimson-500 font-bold shrink-0">BAT BOY JLHL DISCIPLINE</span>
+        </div>
+
+        <!-- Story Chapter + Rank Progression Banner -->
+        <section class="bg-obsidian border border-graphite rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative overflow-hidden">
             <div class="absolute inset-y-0 right-0 w-1.5 bg-crimson-600"></div>
-            <div class="space-y-1">
-                <div class="flex items-center gap-2">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
                     <span id="banner-chapter-badge" class="font-mono text-[11px] font-bold uppercase tracking-widest bg-crimson-600 text-white px-2.5 py-0.5 rounded">CHAPTER 01</span>
-                    <span id="banner-chapter-title" class="text-base sm:text-lg font-black text-white">الفصل الأول: الانطلاقة والتأسيس (الأيام 01 - 30)</span>
+                    <span id="story-rank-badge" dir="ltr" class="font-mono text-[11px] font-black uppercase tracking-wider bg-charcoal text-crimson-500 border border-crimson-600/50 px-2.5 py-0.5 rounded">
+                        RANK I: AWAKENING
+                    </span>
+                    <span id="banner-chapter-title" class="text-sm sm:text-base font-black text-white">الفصل الأول: الانطلاقة والتأسيس (الأيام 01 - 30)</span>
                 </div>
-                <p id="banner-chapter-desc" class="text-xs sm:text-sm text-gray-400">
+                <p id="banner-chapter-desc" class="text-xs text-gray-400">
                     كسر قيود التسويف وبناء الانضباط اليومي الصارم سطراً بسطر.
                 </p>
             </div>
 
-            <!-- Chapter Quick Stats -->
-            <div class="flex items-center gap-4 bg-void border border-graphite px-4 py-2.5 rounded-xl shrink-0">
+            <!-- Chapter & Streak Quick Stats -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 bg-void border border-graphite px-4 py-2.5 rounded-xl shrink-0">
+                <div class="text-center">
+                    <span class="block text-[10px] text-gray-500 font-bold">سلسلة الالتزام</span>
+                    <span id="banner-streak-val" class="font-mono text-sm font-black text-white">0d <span class="text-[10px] text-gray-500 font-normal">(أطول: 0)</span></span>
+                </div>
+                <div class="h-6 w-px bg-graphite"></div>
                 <div class="text-center">
                     <span class="block text-[10px] text-gray-500 font-bold">أيام منجزة</span>
                     <span id="banner-done-count" class="font-mono text-sm font-black text-white">0/30</span>
@@ -354,7 +342,7 @@
             </section>
 
             <!-- ================================================================= -->
-            <!-- SECTION 2: CHARTS (12-Habit X / / Matrix + Sleep Mode Line Graph) -->
+            <!-- SECTION 2: CHARTS (12-Habit Matrix + Sleep Graph + Correlation)   -->
             <!-- ================================================================= -->
             <section id="section-charts" class="journal-paper border border-graphite rounded-2xl overflow-hidden flex flex-col shadow-2xl">
                 <!-- Header -->
@@ -374,7 +362,7 @@
                     </div>
                 </div>
 
-                <!-- Interactive 12-Habit Matrix Grid (Horizontal Scroll on Mobile) -->
+                <!-- Interactive 12-Habit Matrix Grid -->
                 <div class="overflow-x-auto border-b border-graphite">
                     <table class="w-full border-collapse text-right">
                         <thead id="habit-matrix-head" class="bg-obsidian text-[11px] font-mono text-gray-400">
@@ -394,8 +382,8 @@
                     </button>
                 </form>
 
-                <!-- Sleep Mode Line Graph (Bottom Half of Right Page in Notebook) -->
-                <div class="p-4 sm:p-5 space-y-3 flex-1 flex flex-col justify-between">
+                <!-- Sleep Mode Line Graph -->
+                <div class="p-4 sm:p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="font-mono text-xs font-black tracking-widest text-white uppercase bg-charcoal border border-graphite px-2.5 py-1 rounded">
@@ -420,11 +408,25 @@
                         </div>
                     </div>
 
-                    <!-- Interactive SVG Line Chart (Matching Notebook Dots & Line Graph) -->
+                    <!-- Interactive SVG Line Chart -->
                     <div class="w-full overflow-x-auto bg-void/90 border border-graphite rounded-xl p-3">
-                        <svg id="sleep-svg-chart" viewBox="0 0 780 185" class="w-full min-w-[600px] h-auto select-none">
-                            <!-- Rendered dynamically via JS -->
-                        </svg>
+                        <svg id="sleep-svg-chart" viewBox="0 0 780 185" class="w-full min-w-[600px] h-auto select-none"></svg>
+                    </div>
+
+                    <!-- NEW: Sleep vs. Habit Discipline Correlation Chart -->
+                    <div class="bg-void/90 border border-graphite rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[11px] font-black text-crimson-500 uppercase bg-crimson-900/20 border border-crimson-600/40 px-2 py-0.5 rounded">
+                                    SLEEP × DISCIPLINE
+                                </span>
+                                <span class="text-xs font-bold text-gray-200">تأثير ساعات النوم على نسبة التزامك بالعادات</span>
+                            </div>
+                            <span id="optimal-sleep-insight" class="text-[11px] text-gray-400 font-semibold">سجّل ساعات نومك وعاداتك لرؤية التحليل</span>
+                        </div>
+                        <div id="sleep-discipline-bars" class="grid grid-cols-6 gap-2 pt-1">
+                            <!-- Populated via JS -->
+                        </div>
                     </div>
                 </div>
 
@@ -437,7 +439,7 @@
             </section>
 
             <!-- ================================================================= -->
-            <!-- SECTION 3: GOALS, MINI CALENDAR, CLOUD NOTES & PODCAST/BOOKS      -->
+            <!-- SECTION 3: GOALS, WEEKLY CHECKPOINTS, CALENDAR & LIBRARY          -->
             <!-- ================================================================= -->
             <section id="section-goals" class="hidden space-y-6">
 
@@ -451,12 +453,10 @@
                                 <span class="font-mono text-xs font-black uppercase tracking-wider text-crimson-500">CHAPTER CALENDAR</span>
                                 <span class="text-[11px] text-gray-400">اضغط على اليوم لتبديل حالة 404</span>
                             </div>
-                            <div id="mini-calendar-grid" class="grid grid-cols-6 gap-2">
-                                <!-- 30 Mini Calendar Boxes -->
-                            </div>
+                            <div id="mini-calendar-grid" class="grid grid-cols-6 gap-2"></div>
                         </div>
 
-                        <!-- Mind / Body / Soul Cloud Badges (From Sketch) -->
+                        <!-- Mind / Body / Soul Cloud Badges -->
                         <div class="bg-void border border-graphite rounded-2xl p-4">
                             <span class="block text-[11px] font-bold text-gray-400 mb-2.5 text-center">أركان التوازن في الفصل</span>
                             <div class="flex items-center justify-center gap-3">
@@ -489,9 +489,22 @@
                     </div>
                 </div>
 
+                <!-- NEW: Weekly Checkpoints (Boss Fights / End-of-Week Reviews) -->
+                <div class="bg-obsidian border border-graphite rounded-2xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-graphite pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-black uppercase tracking-wider bg-crimson-600 text-white px-2.5 py-0.5 rounded">WEEKLY CHECKPOINTS</span>
+                            <h3 class="text-sm sm:text-base font-black text-white">مراجعة نهاية كل أسبوع (محطات التقييم)</h3>
+                        </div>
+                        <span class="text-xs text-gray-400">قيّم أداءك كل 7 أيام لتصحيح المسار فوراً</span>
+                    </div>
+                    <div id="weekly-checkpoints-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- 4 Weekly Checkpoint Cards rendered via JS -->
+                    </div>
+                </div>
+
                 <!-- Middle Row: Weekly, Monthly, and 3-Month (90-Day) Goals Hierarchy -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Weekly Goals -->
                     <div class="bg-obsidian border border-graphite rounded-2xl p-5 flex flex-col gap-3">
                         <div class="flex items-center justify-between border-b border-graphite pb-2.5">
                             <h3 class="text-sm font-black text-white">أهداف الأسبوع</h3>
@@ -504,7 +517,6 @@
                         <div id="goals-list-weekly" class="space-y-2 max-h-60 overflow-y-auto"></div>
                     </div>
 
-                    <!-- Monthly / Chapter Goals -->
                     <div class="bg-obsidian border border-graphite rounded-2xl p-5 flex flex-col gap-3">
                         <div class="flex items-center justify-between border-b border-graphite pb-2.5">
                             <h3 class="text-sm font-black text-white">أهداف الشهر (الفصل)</h3>
@@ -517,7 +529,6 @@
                         <div id="goals-list-monthly" class="space-y-2 max-h-60 overflow-y-auto"></div>
                     </div>
 
-                    <!-- 3-Month / 90-Day Rebirth Goals -->
                     <div class="bg-obsidian border border-crimson-600/40 rounded-2xl p-5 flex flex-col gap-3">
                         <div class="flex items-center justify-between border-b border-graphite pb-2.5">
                             <h3 class="text-sm font-black text-white">أهداف الـ 3 شهور (90 يوماً)</h3>
@@ -533,7 +544,6 @@
 
                 <!-- Bottom Row: Books & Podcasts Library -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Books Section -->
                     <div class="bg-obsidian border border-graphite rounded-2xl p-5 space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
@@ -553,7 +563,6 @@
                         <div id="books-list" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
                     </div>
 
-                    <!-- Podcasts Section -->
                     <div class="bg-obsidian border border-graphite rounded-2xl p-5 space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
@@ -647,10 +656,9 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- STANDARD APPLICATION JAVASCRIPT (100% RELIABLE IN ALL BROWSERS & PREVIEWS) -->
+    <!-- STANDARD APPLICATION JAVASCRIPT                                           -->
     <!-- ========================================================================= -->
     <script>
-        // Immediately purge any legacy localStorage keys that held the 4 pre-filled days
         (function purgeLegacyData() {
             var oldKeys = [
                 'rebirth_90_batboy_jlhl_v2',
@@ -730,6 +738,7 @@
                 days: days,
                 pillars: { mind: false, body: false, soul: false },
                 chapterNotes: { 1: '', 2: '', 3: '' },
+                weeklyReviews: {},
                 goals: {
                     weekly: [],
                     monthly: [],
@@ -745,7 +754,10 @@
                 var raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     var parsed = JSON.parse(raw);
-                    if (parsed && parsed.days) return parsed;
+                    if (parsed && parsed.days) {
+                        if (!parsed.weeklyReviews) parsed.weeklyReviews = {};
+                        return parsed;
+                    }
                 }
             } catch (e) {}
             return createFreshChallengeState();
@@ -789,7 +801,7 @@
         }
 
         // =========================================================================
-        // PWA MANIFEST & INSTALL SUPPORT (LAPTOP & MOBILE)
+        // PWA MANIFEST & INSTALL SUPPORT
         // =========================================================================
         function setupPwaSupport() {
             try {
@@ -837,7 +849,7 @@
         }
 
         // =========================================================================
-        // CROSS-DEVICE CLOUD SYNC (LAPTOP <-> PHONE VIA SYNC CODE)
+        // CROSS-DEVICE CLOUD SYNC
         // =========================================================================
         function getSavedSyncCode() {
             try { return (localStorage.getItem(SYNC_CODE_KEY) || '').trim().toUpperCase(); } catch (e) { return ''; }
@@ -845,13 +857,11 @@
 
         function updateSyncStatusUI(status, text) {
             var dotDesktop = document.getElementById('sync-status-dot');
-            var dotMobile = document.getElementById('sync-status-dot-mobile');
             var txtDesktop = document.getElementById('sync-status-text');
             var badgeModal = document.getElementById('modal-sync-badge');
 
             if (status === 'connected') {
                 if (dotDesktop) dotDesktop.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-                if (dotMobile) dotMobile.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
                 if (txtDesktop) txtDesktop.textContent = 'متزامن';
                 if (badgeModal) {
                     badgeModal.textContent = 'SYNCED: ' + getSavedSyncCode();
@@ -862,7 +872,6 @@
                 if (txtDesktop) txtDesktop.textContent = 'جاري الربط...';
             } else {
                 if (dotDesktop) dotDesktop.className = 'w-2 h-2 rounded-full bg-gray-600';
-                if (dotMobile) dotMobile.className = 'w-2.5 h-2.5 rounded-full bg-gray-600';
                 if (txtDesktop) txtDesktop.textContent = text || 'محلي';
                 if (badgeModal) {
                     badgeModal.textContent = 'LOCAL';
@@ -1050,6 +1059,56 @@
         }
 
         // =========================================================================
+        // STREAK, STORY RANK & NEVER MISS TWICE ENGINE
+        // =========================================================================
+        function computeStreakAndRankMetrics() {
+            var currentStreak = 0;
+            var bestStreak = 0;
+            var totalDisciplinedDays = 0;
+            var lastActiveDayIndex = 0;
+            var consecutive404 = 0;
+
+            for (var d = 1; d <= 90; d++) {
+                var dayObj = ensureDay(d);
+                var hasMoment = dayObj.moment && dayObj.moment.trim().length > 0 && dayObj.moment.trim() !== 'Not Found 404';
+                var hasHabit = Object.values(dayObj.matrix || {}).some(function (v) { return v > 0; });
+
+                if (dayObj.is404) {
+                    currentStreak = 0;
+                    lastActiveDayIndex = d;
+                    consecutive404++;
+                } else if (hasMoment || hasHabit) {
+                    currentStreak++;
+                    totalDisciplinedDays++;
+                    if (currentStreak > bestStreak) bestStreak = currentStreak;
+                    lastActiveDayIndex = d;
+                    consecutive404 = 0;
+                }
+            }
+
+            var rankLabel = 'RANK I: AWAKENING';
+            if (totalDisciplinedDays >= 61) {
+                rankLabel = 'RANK IV: REBORN';
+            } else if (totalDisciplinedDays >= 31) {
+                rankLabel = 'RANK III: IRON DISCIPLINE';
+            } else if (totalDisciplinedDays >= 16) {
+                rankLabel = 'RANK II: CHAIN BREAKER';
+            }
+
+            var lastDayIs404 = lastActiveDayIndex > 0 && ensureDay(lastActiveDayIndex).is404;
+
+            return {
+                currentStreak: currentStreak,
+                bestStreak: bestStreak,
+                totalDisciplinedDays: totalDisciplinedDays,
+                rankLabel: rankLabel,
+                lastDayIs404: lastDayIs404,
+                consecutive404: consecutive404,
+                lastActiveDayIndex: lastActiveDayIndex
+            };
+        }
+
+        // =========================================================================
         // GLOBAL & CHAPTER COUNTERS
         // =========================================================================
         function updateGlobalCounters() {
@@ -1063,17 +1122,36 @@
                 }
             }
 
+            var metrics = computeStreakAndRankMetrics();
+
             var pct = Math.round((totalCompleted / 90) * 100);
             document.getElementById('global-progress-badge').textContent = totalCompleted + '/90';
-            document.getElementById('mobile-progress-badge').textContent = totalCompleted + '/90';
             document.getElementById('global-progress-bar').style.width = pct + '%';
+
+            // Update Streak & Rank UI
+            document.getElementById('header-streak-badge').textContent = metrics.currentStreak + 'd';
+            document.getElementById('banner-streak-val').innerHTML = metrics.currentStreak + 'd <span class="text-[10px] text-gray-500 font-normal">(أطول: ' + metrics.bestStreak + ')</span>';
+            document.getElementById('story-rank-badge').textContent = metrics.rankLabel;
+
+            // Never Miss Twice Alert Banner
+            var alertEl = document.getElementById('never-miss-twice-alert');
+            var alertMsg = document.getElementById('never-miss-twice-msg');
+            if (metrics.consecutive404 >= 2) {
+                alertEl.classList.remove('hidden');
+                alertMsg.textContent = 'تحذير أحمر: تم كسر قاعدة اليومين (' + metrics.consecutive404 + ' أيام 404 متتالية)! أوقف النزيف الآن وابدأ اليوم التالي بانضباط كامل.';
+            } else if (metrics.lastDayIs404) {
+                alertEl.classList.remove('hidden');
+                alertMsg.textContent = 'تنبيه قاعدة اليومين (Never Miss Twice): اليوم ' + String(metrics.lastActiveDayIndex).padStart(2, '0') + ' مسجل 404. مسموح بالوقوع يوماً واحداً، ممنوع يومين متتاليين!';
+            } else {
+                alertEl.classList.add('hidden');
+            }
 
             [1, 2, 3].forEach(function (ch) {
                 var btn = document.getElementById('ch-btn-' + ch);
                 if (ch === state.activeChapter) {
-                    btn.className = 'chapter-active px-3 py-1.5 rounded-lg text-xs font-bold transition-all border';
+                    btn.className = 'chapter-active px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all border';
                 } else {
-                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-all border border-transparent';
+                    btn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold text-gray-400 hover:text-white transition-all border border-transparent';
                 }
             });
 
@@ -1145,6 +1223,7 @@
             var d = ensureDay(globalDay);
             d.moment = val;
             saveState();
+            renderWeeklyCheckpoints();
         }
 
         function toggle404(globalDay) {
@@ -1158,7 +1237,9 @@
             saveState();
             renderDailyLines();
             renderSleepGraph();
+            renderSleepDisciplineCorrelation();
             renderMiniCalendar();
+            renderWeeklyCheckpoints();
         }
 
         // =========================================================================
@@ -1228,6 +1309,8 @@
             renderHabitMatrix();
             renderDailyLines();
             renderMiniCalendar();
+            renderSleepDisciplineCorrelation();
+            renderWeeklyCheckpoints();
         }
 
         function addCustomHabit(e) {
@@ -1240,6 +1323,7 @@
             saveState();
             renderHabitMatrix();
             renderDailyLines();
+            renderSleepDisciplineCorrelation();
             showToast('تمت إضافة العادة للجدول');
         }
 
@@ -1248,10 +1332,11 @@
             saveState();
             renderHabitMatrix();
             renderDailyLines();
+            renderSleepDisciplineCorrelation();
         }
 
         // =========================================================================
-        // 3. RENDER SLEEP MODE LINE GRAPH (SVG)
+        // 3. RENDER SLEEP MODE LINE GRAPH + SLEEP VS. DISCIPLINE CORRELATION
         // =========================================================================
         function initSleepDropdowns() {
             var daySel = document.getElementById('sleep-day-select');
@@ -1279,6 +1364,7 @@
             d.sleepLogged = true;
             saveState();
             renderSleepGraph();
+            renderSleepDisciplineCorrelation();
         }
 
         function cycleSleepPoint(globalDay) {
@@ -1289,6 +1375,7 @@
             d.sleepLogged = true;
             saveState();
             renderSleepGraph();
+            renderSleepDisciplineCorrelation();
             syncSleepSelect();
         }
 
@@ -1359,9 +1446,143 @@
             svg.innerHTML = svgContent;
         }
 
+        function renderSleepDisciplineCorrelation() {
+            var barsContainer = document.getElementById('sleep-discipline-bars');
+            var insightEl = document.getElementById('optimal-sleep-insight');
+            if (!barsContainer || !insightEl) return;
+
+            var buckets = {
+                4: { totalPct: 0, count: 0 },
+                5: { totalPct: 0, count: 0 },
+                6: { totalPct: 0, count: 0 },
+                7: { totalPct: 0, count: 0 },
+                8: { totalPct: 0, count: 0 },
+                9: { totalPct: 0, count: 0 }
+            };
+
+            var totalHabits = state.habits.length || 1;
+            for (var d = 1; d <= 90; d++) {
+                var dayObj = ensureDay(d);
+                if (!dayObj.sleepLogged) continue;
+                var hrs = Math.max(4, Math.min(9, Number(dayObj.sleep) || 7));
+                var score = 0;
+                state.habits.forEach(function (h) {
+                    var val = (dayObj.matrix && dayObj.matrix[h.id]) || 0;
+                    if (val === 2) score += 1;
+                    else if (val === 1) score += 0.5;
+                });
+                var dayPct = (score / totalHabits) * 100;
+                buckets[hrs].totalPct += dayPct;
+                buckets[hrs].count += 1;
+            }
+
+            var bestHrs = null;
+            var bestAvg = -1;
+            var html = '';
+
+            [4, 5, 6, 7, 8, 9].forEach(function (h) {
+                var b = buckets[h];
+                var avg = b.count > 0 ? Math.round(b.totalPct / b.count) : 0;
+                if (b.count > 0 && avg > bestAvg) {
+                    bestAvg = avg;
+                    bestHrs = h;
+                }
+                var label = h === 9 ? '9h+' : h + 'h';
+                var barHeight = b.count > 0 ? Math.max(12, avg) : 6;
+                var barColor = b.count > 0 ? (avg >= 70 ? 'bg-crimson-600' : 'bg-gray-300') : 'bg-charcoal';
+
+                html += '<div class="bg-obsidian border border-graphite rounded-xl p-2 flex flex-col items-center justify-end gap-1.5 h-28" title="' + label + ': متوسط الالتزام ' + avg + '% (' + b.count + ' أيام)">' +
+                    '<span class="font-mono text-[10px] font-bold ' + (b.count > 0 ? 'text-white' : 'text-gray-600') + '">' + (b.count > 0 ? avg + '%' : '—') + '</span>' +
+                    '<div class="w-full max-w-[26px] h-14 bg-charcoal/50 rounded-md flex items-end justify-center overflow-hidden p-0.5">' +
+                        '<div class="w-full rounded-sm transition-all duration-300 ' + barColor + '" style="height: ' + barHeight + '%"></div>' +
+                    '</div>' +
+                    '<span class="font-mono text-[10px] font-black text-crimson-500">' + label + '</span>' +
+                '</div>';
+            });
+
+            barsContainer.innerHTML = html;
+
+            if (bestHrs !== null) {
+                insightEl.innerHTML = 'أعلى التزام عند النوم <strong class="text-white font-mono">' + (bestHrs === 9 ? '9h+' : bestHrs + 'h') + '</strong> بمتوسط <strong class="text-crimson-500 font-mono">' + bestAvg + '%</strong>';
+            } else {
+                insightEl.textContent = 'سجّل ساعات نومك وعاداتك لرؤية التحليل';
+            }
+        }
+
         // =========================================================================
-        // 4. RENDER GOALS, MINI CALENDAR, NOTES & LIBRARY
+        // 4. RENDER WEEKLY CHECKPOINTS, CALENDAR, GOALS & LIBRARY
         // =========================================================================
+        function renderWeeklyCheckpoints() {
+            var grid = document.getElementById('weekly-checkpoints-grid');
+            if (!grid) return;
+
+            var ch = state.activeChapter;
+            var startDay = CHAPTER_INFO[ch].startDay;
+            var totalHabits = state.habits.length || 1;
+            var html = '';
+
+            var weekRanges = [
+                { w: 1, from: 0, to: 6, label: 'الأسبوع 01 (أيام 01-07)' },
+                { w: 2, from: 7, to: 13, label: 'الأسبوع 02 (أيام 08-14)' },
+                { w: 3, from: 14, to: 20, label: 'الأسبوع 03 (أيام 15-21)' },
+                { w: 4, from: 21, to: 29, label: 'الأسبوع 04 (أيام 22-30)' }
+            ];
+
+            weekRanges.forEach(function (wr) {
+                var numDays = wr.to - wr.from + 1;
+                var scoreSum = 0;
+                var count404 = 0;
+
+                for (var offset = wr.from; offset <= wr.to; offset++) {
+                    var gDay = startDay + offset;
+                    var dObj = ensureDay(gDay);
+                    if (dObj.is404) count404++;
+                    state.habits.forEach(function (h) {
+                        var val = (dObj.matrix && dObj.matrix[h.id]) || 0;
+                        if (val === 2) scoreSum += 1;
+                        else if (val === 1) scoreSum += 0.5;
+                    });
+                }
+
+                var weekPct = Math.round((scoreSum / (numDays * totalHabits)) * 100);
+                var revKey = 'ch' + ch + '_w' + wr.w;
+                var revData = state.weeklyReviews[revKey] || { win: '', fix: '' };
+
+                html += '<div class="bg-void border border-graphite rounded-2xl p-4 flex flex-col justify-between gap-3">' +
+                    '<div class="space-y-2">' +
+                        '<div class="flex items-center justify-between">' +
+                            '<span class="font-mono text-[11px] font-black text-crimson-500">WEEK 0' + wr.w + '</span>' +
+                            '<div class="flex items-center gap-1.5">' +
+                                '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-charcoal text-white border border-graphite">' + weekPct + '%</span>' +
+                                (count404 > 0 ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-crimson-900/30 text-crimson-500 border border-crimson-600/40">' + count404 + '×404</span>' : '') +
+                            '</div>' +
+                        '</div>' +
+                        '<h4 class="text-xs font-bold text-gray-200">' + wr.label + '</h4>' +
+                    '</div>' +
+                    '<div class="space-y-2">' +
+                        '<div>' +
+                            '<label class="block text-[10px] text-gray-400 font-bold mb-1">أكبر انتصار في الأسبوع:</label>' +
+                            '<input type="text" value="' + escapeAttr(revData.win || '') + '" onchange="saveWeeklyReview(\'' + revKey + '\', \'win\', this.value)" placeholder="إنجاز تفتخر به..." class="w-full bg-obsidian border border-graphite rounded-lg px-2.5 py-1.5 text-[11px] text-white placeholder-gray-600 focus:outline-none focus:border-crimson-600">' +
+                        '</div>' +
+                        '<div>' +
+                            '<label class="block text-[10px] text-gray-400 font-bold mb-1">نقطة ضعف ستُصلحها:</label>' +
+                            '<input type="text" value="' + escapeAttr(revData.fix || '') + '" onchange="saveWeeklyReview(\'' + revKey + '\', \'fix\', this.value)" placeholder="عادة وقعت وتحتاج ضبط..." class="w-full bg-obsidian border border-graphite rounded-lg px-2.5 py-1.5 text-[11px] text-gray-200 placeholder-gray-600 focus:outline-none focus:border-crimson-600">' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            });
+
+            grid.innerHTML = html;
+        }
+
+        function saveWeeklyReview(revKey, field, val) {
+            if (!state.weeklyReviews[revKey]) {
+                state.weeklyReviews[revKey] = { win: '', fix: '' };
+            }
+            state.weeklyReviews[revKey][field] = val;
+            saveState();
+        }
+
         function renderMiniCalendar() {
             var grid = document.getElementById('mini-calendar-grid');
             var startDay = CHAPTER_INFO[state.activeChapter].startDay;
@@ -1606,12 +1827,13 @@
             renderHabitMatrix();
             initSleepDropdowns();
             renderSleepGraph();
+            renderSleepDisciplineCorrelation();
             renderMiniCalendar();
+            renderWeeklyCheckpoints();
             renderGoalsHierarchy();
             renderLibrary();
         }
 
-        // Run immediately and also on DOMContentLoaded
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', function () {
                 setupPwaSupport();
